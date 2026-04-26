@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+spec:
+  selector:
+    app: nginx          # match any pod with label app=nginx
+  ports:
+    - port: 80          # the port the Service exposes
+      targetPort: 80    # the port on the pod to forward to
+  type: ClusterIP       # default: internal-only virtual IP
